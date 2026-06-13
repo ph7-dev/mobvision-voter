@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MobVision Voter</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Contest list">
+        <div class="brand">
+          <div class="brand-mark">12</div>
+          <div>
+            <h1>MobVision Voter</h1>
+            <p id="saveStatus">Saved</p>
+          </div>
+        </div>
+
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">
+          <span class="toggle-track" aria-hidden="true"><span></span></span>
+          <span id="themeToggleText">Dark</span>
+        </button>
+
+        <button class="primary full-button" id="newContestBtn" type="button">New contest</button>
+        <div class="contest-list" id="contestList"></div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div class="contest-fields">
+            <label>
+              <span>Contest</span>
+              <input id="contestTitleInput" type="text" autocomplete="off">
+            </label>
+            <label>
+              <span>Stage</span>
+              <input id="stageInput" type="text" autocomplete="off" placeholder="Semi-final 1">
+            </label>
+          </div>
+
+          <div class="action-bar" aria-label="Workspace actions">
+            <button id="duplicateContestBtn" type="button">Duplicate</button>
+            <button id="exportCsvBtn" type="button">CSV</button>
+            <button id="exportJsonBtn" type="button">Backup</button>
+            <button id="importJsonBtn" type="button">Import</button>
+            <button id="deleteContestBtn" class="danger" type="button">Delete</button>
+            <input id="importFileInput" type="file" accept="application/json,.json" hidden>
+          </div>
+        </header>
+
+        <section class="entry-strip" aria-label="Song entry">
+          <textarea id="songInput" rows="3" placeholder="Artist - Song"></textarea>
+          <button class="primary add-button" id="addSongsBtn" type="button">Add songs</button>
+        </section>
+
+        <section class="rank-area" aria-label="Ranking">
+          <div class="rank-toolbar">
+            <div>
+              <h2 id="rankTitle">Ranking</h2>
+              <p id="rankCount">0 songs</p>
+            </div>
+            <div class="point-scale" aria-label="ESC point scale">
+              <span>12</span>
+              <span>10</span>
+              <span>8</span>
+              <span>7</span>
+              <span>6</span>
+              <span>5</span>
+              <span>4</span>
+              <span>3</span>
+              <span>2</span>
+              <span>1</span>
+            </div>
+          </div>
+
+          <div class="list-frame">
+            <div class="rank-grid-head" aria-hidden="true">
+              <span>Rank</span>
+              <span>Points</span>
+              <span>Song</span>
+              <span></span>
+            </div>
+            <ol class="rank-list" id="rankList"></ol>
+            <div class="empty-state" id="emptyState">No songs yet</div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
